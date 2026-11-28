@@ -2,6 +2,8 @@
 
 [![Astramindapp MCP server](https://mcprush.com/badge/astramindapp-mcp/card.svg)](https://mcprush.com/to/astramindapp-mcp?ref=badge)
 
+[![MIND - listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-theastraway-mind?utm_source=badge)
+
 **MIND MCP Server** — The most complete AI memory layer available. 48 tools, 430 actions.
 
 Your AI agents forget everything between sessions. MIND fixes that. Connect any MCP-compatible agent to your personal knowledge graph — with emotional intelligence, CRM, life management, site-wide assignable tasks, social features, self-training, autonomous insights, an admin-only Agent Command Center with per-agent ticket queues, an admin-only **Featured Minds Portal** (curate the public marketplace at `m-i-n-d.ai` from any MCP client — model, public chat prompt, temperature, brand fields, write-through to the linked user's profile), and more.
