@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added — Hosted endpoint on the MCP Registry
+
+- **`server.remote.json`**: the hosted `https://www.m-i-n-d.ai/mcp` endpoint is its own registry entry, `io.github.theastraway/mind-remote` 1.0.0 (published 2026-11-29), so directories that read registry `remotes` (Glama Connectors and others) can list it. README gains a Glama badge and a "MCP Registry entries" section with the registry publish step the npm workflow does not run.
+
+### Added — Graph upkeep in the session protocol
+
+- **SESSION PROTOCOL step 4, UPKEEP** in the initialize instructions every MCP client receives. After every task and before closing a session, an agent fixes anything it saw in MIND that is stale, wrong, duplicated or no longer relevant. It updates the record that holds the fact (or supersedes the old entry) instead of writing a new note beside it. An owner correction fixes every record that carries the fact in the same turn, and every summary ends with an `Upkeep:` line. Source: the pinned rule "MIND Rule - Graph upkeep after every task and session" (2026-11-13). Locked by `test/graph-upkeep.test.mjs`.
+
 ### Added — MIND Sign identity verification
 
 - **`mind_sign`** `create` and `setup` accept `identity_verification: true`. When set, every signer must take a live camera photo and read a unique spoken statement (their name, the document title and a one-time four-digit code) on camera before the signing link lets them finish. The photo and the recording are SHA-256 hashed, stored with the envelope, printed on the certificate of completion (photo included) and surfaced in `get`/`audit` as `signers[].verification` (`status`, `match_score`, `transcript`, `captured_at`, `has_photo`, `has_recording`). Backed by the new public `POST /api/sign/public/{token}/verify` endpoint and the owner-only `GET /api/sign/envelopes/{id}/signers/{index}/verification/{photo|recording}` evidence endpoints. Default false, so existing agent flows are unchanged. Hosted `/mcp` serves the same argument.
