@@ -4,6 +4,8 @@
 
 [![MIND - listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-theastraway-mind?utm_source=badge)
 
+[![theastraway/mind-mcp-server MCP server](https://glama.ai/mcp/servers/theastraway/mind-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/theastraway/mind-mcp-server)
+
 **MIND MCP Server** — The most complete AI memory layer available. 48 tools, 430 actions.
 
 Your AI agents forget everything between sessions. MIND fixes that. Connect any MCP-compatible agent to your personal knowledge graph — with emotional intelligence, CRM, life management, site-wide assignable tasks, social features, self-training, autonomous insights, an admin-only Agent Command Center with per-agent ticket queues, an admin-only **Featured Minds Portal** (curate the public marketplace at `m-i-n-d.ai` from any MCP client — model, public chat prompt, temperature, brand fields, write-through to the linked user's profile), and more.
@@ -627,3 +629,14 @@ subject of pending patent applications. Patents pending.
 ## License
 
 MIT — Astra AI, Inc.
+
+## MCP Registry entries
+
+MIND has two entries on the official MCP Registry (registry.modelcontextprotocol.io):
+
+| Entry | File | What it lists |
+| --- | --- | --- |
+| `io.github.theastraway/mind` | `server.json` | The npm stdio package `@astramindapp/mcp-server` (version follows package.json) |
+| `io.github.theastraway/mind-remote` | `server.remote.json` | The hosted endpoint `https://www.m-i-n-d.ai/mcp` (OAuth). Version follows the remote API, not npm |
+
+The npm publish (n8n "MIND MCP - Publish to npm") does not publish to the registry. After each npm release, publish `server.json` from this folder with [`mcp-publisher`](https://github.com/modelcontextprotocol/registry/releases): `mcp-publisher login github --token "$(gh auth token)"` (as theastraway), then `mcp-publisher publish`. Republish `server.remote.json` only when the hosted entry's metadata changes, with a new version (`mcp-publisher publish server.remote.json`).
