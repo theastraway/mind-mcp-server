@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.32.2] - 2026-12-02
+
+### Fixed — `mind_admin` credits and tier actions
+
+- **`adjust_user_credits` / `update_user_tier`** now send the `action` field the admin routes require. Before, both returned HTTP 422 (MINDapp #3099).
+
+### Fixed — `mind_folders` Drive Organizer actions back in the catalog
+
+- **`organize_drive_plan` / `organize_drive_status` / `organize_drive_apply` / `organize_drive_undo`** (with `run_id` and `include_review`) are on `mind_folders` again. The hosted `/mcp` handler has served them since MINDapp #2909, but they were only hand-added to `backend/data/mcp_tools.json`, so the next `export-catalog` regen (#2959) dropped them from the advertised schema. They now live in `server.ts` (and `mind-client.ts`, same routes as the hosted handler), so the regen keeps them.
+
 ### Added — Hosted endpoint on the MCP Registry
 
 - **`server.remote.json`**: the hosted `https://www.m-i-n-d.ai/mcp` endpoint is its own registry entry, `io.github.theastraway/mind-remote` 1.0.0 (published 2026-11-29), so directories that read registry `remotes` (Glama Connectors and others) can list it. README gains a Glama badge and a "MCP Registry entries" section with the registry publish step the npm workflow does not run.

@@ -866,6 +866,26 @@ export class MindClient {
     return this.request("GET", `/developer/v1/folders/${folderId}/repo/status`);
   }
 
+  // Drive Organizer: same routes the hosted /mcp mind_folders handler calls.
+  async organizeDrivePlan(): Promise<Record<string, unknown>> {
+    return this.request("POST", "/developer/v1/folders/organize-drive/plan");
+  }
+
+  async organizeDriveStatus(runId?: string): Promise<Record<string, unknown>> {
+    const id = runId ? encodeURIComponent(runId) : "latest";
+    return this.request("GET", `/developer/v1/folders/organize-drive/runs/${id}`);
+  }
+
+  async organizeDriveApply(runId: string, includeReview = false): Promise<Record<string, unknown>> {
+    return this.request("POST", `/developer/v1/folders/organize-drive/runs/${encodeURIComponent(runId)}/apply`, {
+      include_review: includeReview,
+    });
+  }
+
+  async organizeDriveUndo(runId: string): Promise<Record<string, unknown>> {
+    return this.request("POST", `/developer/v1/folders/organize-drive/runs/${encodeURIComponent(runId)}/undo`);
+  }
+
   async requestFolderReset(folderId: string): Promise<{ status: string; expires_at?: string }> {
     return this.request("POST", `/developer/v1/folders/${folderId}/secure/reset-request`, {});
   }
@@ -1943,11 +1963,11 @@ export class MindClient {
   }
 
   async adminUpdateUserTier(username: string, tier: string): Promise<{ tier: string }> {
-    return this.request("PUT", `/admin/users/${username}/tier`, { tier });
+    return this.request("PUT", `/admin/users/${username}/tier`, { action: "change_tier", tier });
   }
 
   async adminAdjustCredits(username: string, amount: number): Promise<{ new_balance: number }> {
-    return this.request("POST", `/admin/users/${username}/credits`, { amount });
+    return this.request("POST", `/admin/users/${username}/credits`, { action: "adjust_credits", credits: amount });
   }
 
   // ─── Agent Command Center ───────────────────────────────

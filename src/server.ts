@@ -174,7 +174,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   const server = new McpServer(
     {
       name: "mind",
-      version: "0.32.1",
+      version: "0.32.2",
     },
     {
       // Returned to every client in the MCP `initialize` response — the first
@@ -794,7 +794,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
 
   server.tool(
     "mind_folders",
-    "Organize your MIND documents into folders. Folders are a presentation layer — the knowledge graph still indexes and retrieves across every document regardless of folder. Every write is already filed by MIND, so you rarely need to move anything: pass `folder` to mind_remember when you know where it belongs, and use move_documents to correct a filing. Actions: list, create, rename, move, delete, move_documents, set_hint, secure, unsecure, unlock, reset_request, reset (Secure Folders — password-gate a folder), link_repo, pull_repo, push_repo, repo_status (Repo Folders — two-way GitHub sync for a folder).",
+    "Organize your MIND documents into folders. Folders are a presentation layer — the knowledge graph still indexes and retrieves across every document regardless of folder. Every write is already filed by MIND, so you rarely need to move anything: pass `folder` to mind_remember when you know where it belongs, and use move_documents to correct a filing. Actions: list, create, rename, move, delete, move_documents, set_hint, secure, unsecure, unlock, reset_request, reset (Secure Folders — password-gate a folder), link_repo, pull_repo, push_repo, repo_status (Repo Folders — two-way GitHub sync for a folder), organize_drive_plan / organize_drive_status / organize_drive_apply / organize_drive_undo (file and title the entire Drive in one run; plan first, review the summary, then apply; undo reverts a run).",
     {
       action: z
         .enum([
@@ -814,9 +814,13 @@ export function createMindMcpServer(client: MindClient): McpServer {
           "pull_repo",
           "push_repo",
           "repo_status",
+          "organize_drive_plan",
+          "organize_drive_status",
+          "organize_drive_apply",
+          "organize_drive_undo",
         ])
         .describe(
-          "list (all folders + counts + routing hints + secure/locked flags), create (new folder; pass routing_hint to enable agent-routing), rename (change a folder's name), move (re-nest a folder), delete (remove a folder — its documents and subfolders move up a level, nothing is deleted), move_documents (file documents into a folder), set_hint (write/clear the routing_hint that mind_folder_suggest reads), secure (password-gate folder_id — pass passphrase; changing an existing passphrase needs an active unlock first), unsecure (turn off secure mode — needs an active unlock), unlock (verify passphrase, mints a 15-minute unlock kept in memory for this session and sent on every later call), reset_request (email a one-time reset link to the account email), reset (complete a reset — pass token + new_passphrase), link_repo (link folder_id to a GitHub repo — pass owner + name, optional branch; converts the folder to a repo folder), pull_repo (start a background pull of the linked repo into the folder and return a job_id; pass job_id to poll it), push_repo (commit changed/new documents back to the linked branch — pass message, optional paths; never force-pushes, a 409 means pull first), repo_status (linked repo, head sha, last pulled/pushed, and which documents changed since). Repo actions need GitHub connected under Integrations.",
+          "list (all folders + counts + routing hints + secure/locked flags), create (new folder; pass routing_hint to enable agent-routing), rename (change a folder's name), move (re-nest a folder), delete (remove a folder — its documents and subfolders move up a level, nothing is deleted), move_documents (file documents into a folder), set_hint (write/clear the routing_hint that mind_folder_suggest reads), secure (password-gate folder_id — pass passphrase; changing an existing passphrase needs an active unlock first), unsecure (turn off secure mode — needs an active unlock), unlock (verify passphrase, mints a 15-minute unlock kept in memory for this session and sent on every later call), reset_request (email a one-time reset link to the account email), reset (complete a reset — pass token + new_passphrase), link_repo (link folder_id to a GitHub repo — pass owner + name, optional branch; converts the folder to a repo folder), pull_repo (start a background pull of the linked repo into the folder and return a job_id; pass job_id to poll it), push_repo (commit changed/new documents back to the linked branch — pass message, optional paths; never force-pushes, a 409 means pull first), repo_status (linked repo, head sha, last pulled/pushed, and which documents changed since). Repo actions need GitHub connected under Integrations. organize_drive_plan (start a dry run that reviews EVERY document in the whole Drive, no 80-document cap: proposes a folder for each loose document and a clearer title for each weak one; moves nothing), organize_drive_status (progress and, once ready, the summary: per-folder confident counts and review counts with sample titles, before/after titles, items held for review, and documents deferred because the free model is out of requests; those are untouched and a plan started after the reset takes them), organize_drive_apply (run_id; execute the confident part of the planned run, skipping any document that changed since the plan; items held for review stay put unless include_review is true), organize_drive_undo (run_id; put every applied folder and title back)",
         ),
       name: z.string().optional().describe("Folder name — required for create and rename. For link_repo, the GitHub repository name (with owner)."),
       owner: z.string().optional().describe("GitHub owner (user or org) — required for link_repo"),
@@ -824,6 +828,8 @@ export function createMindMcpServer(client: MindClient): McpServer {
       message: z.string().optional().describe("Commit message — required for push_repo"),
       paths: z.array(z.string()).optional().describe("Repo-relative paths to push — optional for push_repo (omit to push every changed/new document under the folder)"),
       job_id: z.string().optional().describe("Pull job id returned by pull_repo — pass it to pull_repo to poll the job's status"),
+      run_id: z.string().optional().describe("Run id from organize_drive_plan / organize_drive_status — required for organize_drive_apply and organize_drive_undo; optional for organize_drive_status (default: the newest run)"),
+      include_review: z.boolean().optional().describe("organize_drive_apply only: true also files the documents held for review (best guesses, with their proposed titles). Default false: held documents stay where they are"),
       folder_id: z
         .string()
         .optional()
@@ -863,7 +869,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
           "Pass the exact `unlock_token` string returned by a prior 'unlock' call here to carry a 15-minute unlock into a later 'secure' (passphrase change) or 'unsecure' call. Not needed for the first time a folder is secured, and not used by list/create/rename/move/delete/move_documents/set_hint/unlock/reset_request/reset. This stdio server keeps unlock tokens in memory for the whole session and normally attaches them automatically (see 'unlock'), so passing this explicitly is usually redundant — but when supplied it takes precedence over the remembered token, so the same request shape works on both this server and the hosted MCP.",
         ),
     },
-    async ({ action, name, owner, branch, message, paths, job_id, folder_id, parent_id, doc_ids, routing_hint, passphrase, new_passphrase, token, unlock_token }) => {
+    async ({ action, name, owner, branch, message, paths, job_id, run_id, include_review, folder_id, parent_id, doc_ids, routing_hint, passphrase, new_passphrase, token, unlock_token }) => {
       try {
         switch (action) {
           case "list": {
@@ -1052,6 +1058,24 @@ export function createMindMcpServer(client: MindClient): McpServer {
           case "repo_status": {
             if (!folder_id) throw new Error("'folder_id' is required for repo_status");
             const res = await client.repoFolderStatus(folder_id);
+            return { content: [{ type: "text" as const, text: JSON.stringify(res, null, 2) }] };
+          }
+          case "organize_drive_plan": {
+            const res = await client.organizeDrivePlan();
+            return { content: [{ type: "text" as const, text: JSON.stringify(res, null, 2) }] };
+          }
+          case "organize_drive_status": {
+            const res = await client.organizeDriveStatus(run_id);
+            return { content: [{ type: "text" as const, text: JSON.stringify(res, null, 2) }] };
+          }
+          case "organize_drive_apply": {
+            if (!run_id) throw new Error("'run_id' is required (take it from organize_drive_status)");
+            const res = await client.organizeDriveApply(run_id, include_review ?? false);
+            return { content: [{ type: "text" as const, text: JSON.stringify(res, null, 2) }] };
+          }
+          case "organize_drive_undo": {
+            if (!run_id) throw new Error("'run_id' is required (take it from organize_drive_status)");
+            const res = await client.organizeDriveUndo(run_id);
             return { content: [{ type: "text" as const, text: JSON.stringify(res, null, 2) }] };
           }
           default:
@@ -2203,7 +2227,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
       due_before: z.string().optional().describe("List only to-dos due before this date YYYY-MM-DD"),
       waiting: z.boolean().optional().describe("List only to-dos waiting on a reply"),
       q: z.string().optional().describe("Search text (required for search; also filters list)"),
-      spec: z.record(z.string(), z.unknown()).optional().describe("Free-form spec object stored on the to-do"),
+      spec: z.record(z.string(), z.unknown()).optional().describe("Free-form spec object stored on the to-do. spec.model (a model id, e.g. \"ollama/ornith-1.5:122b\") picks the model the Daebot thread working this to-do runs on; it wins over Daebot's Settings > Model for MIND to-dos."),
       external_ref: z.record(z.string(), z.unknown()).optional().describe("Link to an outside system, e.g. {system:'astra_portal', id:'...'}"),
       start: z.string().optional().describe("schedule: start time (ISO 8601)"),
       end: z.string().optional().describe("schedule: end time (ISO 8601)"),

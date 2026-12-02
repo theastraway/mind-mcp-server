@@ -352,7 +352,7 @@ test("SERVER_INSTRUCTIONS carries the AGENT SESSION PROTOCOL block and mind_sess
   const { SERVER_INSTRUCTIONS } = require("../dist/integration-guide.js");
   expect(SERVER_INSTRUCTIONS).toContain("AGENT SESSION PROTOCOL");
   expect(SERVER_INSTRUCTIONS).toContain("mind_sessions");
-  expect(SERVER_INSTRUCTIONS).toMatch(/TOOL MAP — 45 tools/);
+  expect(SERVER_INSTRUCTIONS).toMatch(/TOOL MAP — 48 tools/);
 });
 
 
