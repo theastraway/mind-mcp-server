@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.32.3] - 2026-12-02
+
+### Changed — license and repository
+
+- License is now FSL-1.1-ALv2 (Functional Source License, Apache 2.0 two years after each release). 0.32.2 and earlier stay MIT.
+- Repository links point to the renamed public repo `theastraway/MIND_mcp`.
+
 ## [0.32.2] - 2026-12-02
 
 ### Fixed — `mind_admin` credits and tier actions

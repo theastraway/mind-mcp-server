@@ -5,15 +5,15 @@
   "description": "MIND knowledge-graph memory for agents. 48 tools: CRM, Life, MoneyMIND, Budget, Sheets, Email, Sign.",
   "websiteUrl": "https://www.m-i-n-d.ai",
   "repository": {
-    "url": "https://github.com/theastraway/mind-mcp-server",
+    "url": "https://github.com/theastraway/MIND_mcp",
     "source": "github"
   },
-  "version": "0.32.2",
+  "version": "0.32.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@astramindapp/mcp-server",
-      "version": "0.32.2",
+      "version": "0.32.3",
       "transport": {
         "type": "stdio"
       },

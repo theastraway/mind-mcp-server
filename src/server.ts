@@ -174,7 +174,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   const server = new McpServer(
     {
       name: "mind",
-      version: "0.32.2",
+      version: "0.32.3",
     },
     {
       // Returned to every client in the MCP `initialize` response — the first

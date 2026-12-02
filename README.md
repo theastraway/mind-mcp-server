@@ -4,11 +4,13 @@
 
 [![MIND - listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-theastraway-mind?utm_source=badge)
 
-[![theastraway/mind-mcp-server MCP server](https://glama.ai/mcp/servers/theastraway/mind-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/theastraway/mind-mcp-server)
+[![MIND MCP server on Glama](https://glama.ai/mcp/servers/theastraway/mind-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/theastraway/mind-mcp-server)
 
 **MIND MCP Server** — The most complete AI memory layer available. 48 tools, 430 actions.
 
 Your AI agents forget everything between sessions. MIND fixes that. Connect any MCP-compatible agent to your personal knowledge graph — with emotional intelligence, CRM, life management, site-wide assignable tasks, social features, self-training, autonomous insights, an admin-only Agent Command Center with per-agent ticket queues, an admin-only **Featured Minds Portal** (curate the public marketplace at `m-i-n-d.ai` from any MCP client — model, public chat prompt, temperature, brand fields, write-through to the linked user's profile), and more.
+
+Part of [MIND](https://github.com/theastraway/MIND): the apps, downloads and Daebot are listed there.
 
 **Self-describing.** Every connecting client receives a full integration briefing in the MCP `initialize` response, and can read the complete playbook from the `mind://integration-guide` resource — so any agent knows what MIND is, which integration path fits its runtime (MCP server / OpenClaw plugin / REST API), how to authenticate, and the session protocol, without being told.
 
@@ -622,13 +624,14 @@ subject of pending patent applications. Patents pending.
 ## Links
 
 - **Website**: [www.m-i-n-d.ai](https://www.m-i-n-d.ai)
-- **GitHub**: [theastraway/mind-mcp-server](https://github.com/theastraway/mind-mcp-server)
+- **GitHub**: [theastraway/MIND_mcp](https://github.com/theastraway/MIND_mcp)
+- **MIND apps and downloads**: [theastraway/MIND](https://github.com/theastraway/MIND)
 - **npm**: [@astramindapp/mcp-server](https://www.npmjs.com/package/@astramindapp/mcp-server)
 - **MCP Docs**: [m-i-n-d.ai/mcp.html](https://www.m-i-n-d.ai/mcp.html)
 
 ## License
 
-MIT — Astra AI, Inc.
+[Functional Source License, Version 1.1, ALv2 Future License](LICENSE) (FSL-1.1-ALv2). You may use, copy, modify and redistribute this server for any purpose except a Competing Use (offering it, or a substitute for MIND, as a commercial product or service). Each version becomes available under the Apache License 2.0 two years after its release. Versions published before 0.32.3 (Dec 2, 2026) remain under the MIT License. Licensor: Astra AI.
 
 ## MCP Registry entries
 

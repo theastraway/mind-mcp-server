@@ -5,10 +5,10 @@
   "description": "Hosted MIND memory for agents over OAuth: knowledge graph, CRM, Life, to-dos, email, docs, sheets.",
   "websiteUrl": "https://www.m-i-n-d.ai/mcp.html",
   "repository": {
-    "url": "https://github.com/theastraway/mind-mcp-server",
+    "url": "https://github.com/theastraway/MIND_mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",

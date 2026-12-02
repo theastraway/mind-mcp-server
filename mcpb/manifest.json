@@ -12,7 +12,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/theastraway/mind-mcp-server.git"
+    "url": "https://github.com/theastraway/MIND_mcp.git"
   },
   "homepage": "https://www.m-i-n-d.ai",
   "documentation": "https://www.m-i-n-d.ai/mcp.html",
@@ -30,7 +30,7 @@
     "crm",
     "personal-ai"
   ],
-  "license": "MIT",
+  "license": "FSL-1.1-ALv2",
   "server": {
     "type": "node",
     "entry_point": "server/cli.js",
